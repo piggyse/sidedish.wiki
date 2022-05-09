@@ -1,1 +1,1 @@
-Welcome to the sidedish wiki!
+## 프로젝트 진행중 고민과 해결과정을 기록합니다.
