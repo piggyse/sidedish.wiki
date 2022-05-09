@@ -1,2 +1,2 @@
 ### Network
-- [재사용 가능한 Network request](https://github.com/Piggy-Seob/sidedish.wiki.git)
+- [재사용 가능한 Network request](https://github.com/Piggy-Seob/sidedish/wiki/%EC%9E%AC%EC%82%AC%EC%9A%A9-%EA%B0%80%EB%8A%A5%ED%95%9C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-Request-%ED%95%A8%EC%88%98)
