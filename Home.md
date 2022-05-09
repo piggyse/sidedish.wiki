@@ -1,1 +1,1 @@
-Welcome to the sidedish wiki!
+고민과 해결과정을 기록합니다.
