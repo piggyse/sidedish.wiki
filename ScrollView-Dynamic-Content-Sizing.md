@@ -30,6 +30,7 @@ DetailView로 들어가게 되면 상품의 정보와 함께 `서버의 응답�
          - amountStackView (총 주문금액, 주문하기 버튼)
          - recipeImageStackView (레시피 이미지)
 
+<br>
 
 **StackView의 Insert기능을 활용해보자**
 단, Image를 Stack에 Insert할때 그 index값에 값이 없으면 `Out of Range Error`가 발생하므로 PlaceHolder로 사용할 View를 미리 넣어둔다. 
@@ -37,6 +38,8 @@ DetailView로 들어가게 되면 상품의 정보와 함께 `서버의 응답�
 ~~~swift   
  func setRecipe(images: [String]) { detailScrollView.addPlaceholderView(count: images.count) }
 ~~~
+
+<br>
 
 **ImageView Resizing을 커스텀하게 구현해서 해결해보자**
 
@@ -71,4 +74,15 @@ DetailView로 들어가게 되면 상품의 정보와 함께 `서버의 응답�
         self.recipeImageStackView.insertArrangedSubview(imageView, at: index)
     }
 ~~~
+<br>
+
+### 결론
+- ScrollView안에 너무 많은 StackView가 중첩되다보니 만들면서도 헷갈리는 부분이 많았다.  
+ScrollView를 자체 내장하고 있는 CollectionView와 TableView를 왜 권장하는지 알 수 있는 경험이었다.  
+CollectionView의 `CompositionLayout`을 이용하면 동일 한 효과를 낼 수 있을 것으로 생각이 된다. 
+
+- ImageHolderView를 미리 만들어 두는 것이 오히려 응답이 올때마다 ImageView를 만들어 넣는것 보다 낫다는 생각이 들었다.
+어짜피 모두 보여주어야할 Image들이라면 미리 placeHolderView를 만들고 insert하는 것이 로직을 더 간단하게 만들고 만약, image들의 요청이 제대로 되지 않았을 경우에는
+그 빈자리에 error를 나타낼수 있는 PlaceHolderView를 보여줌으로써 UX도 높일 수 있을 것같다는 생각이 들었다.
+
 
