@@ -44,5 +44,8 @@ var networkManger: NetworkManger = NetworkManger(.shared) -> var networkManager:
 반대로, 후자의 경우 NetworkManger라는 클래스를 보았을 때 `구체적인 함수가 구현이 되어있으므로 다른 파일을 보지 않고도 이해가 쉽다`.  
 
 ### ToDo
-구체타입에서 추상타입으로 의존성을 바꾸었다고 해도 바로 Testable한 코드가 되었다고 말하기는 어렵다고 생각한다(특히, UIkit에 의존성이 있는 경우)  
-Network작업을 하는 layer를 따로 분리 해서 `UIKit과 독립되게 하는 작업이 필요`해보인다.
+- 구체타입에서 추상타입으로 의존성을 바꾸었다고 해도 바로 Testable한 코드가 되었다고 말하기는 어렵다고 생각한다(특히, UIkit에 의존성이 있는 경우)  
+Network작업을 하는 layer를 따로 분리 해서 `UIKit과 독립되게 하는 작업이 필요`해보임.
+
+- 생성시 결국에는 구체타입을 상위 타입에서 생성하여 주입해주어야 하는 데 `생성 마저도 Factory 패턴을 이용하면 개선` 할 수 있을것 같음.
+
