@@ -49,6 +49,12 @@ imageNetworkManager.request(endpoint: EndPointCase.getImage(imagePath: imageURL.
 ### 결론
 - Cache 관련 test코드 작성시 `UIkit을 import하지 않아도 된다`.
 - 다만 구현부의 `코드가 조금 더 길어졌다`.(UIImage로 변환하는 코드 추가)
+   - 하지만 Repository를 재활용함에 따라 case문과 같은 구문이 사라져 `전체적으로는 코드양이 줄었다`.
+
+|before|after|
+|------|---|
+|![스크린샷 2022-05-17 오후 9 42 04](https://user-images.githubusercontent.com/80263729/168814322-9d5e2a6f-8e54-4a87-a3d2-4c2a11199562.png)|![스크린샷 2022-05-17 오후 9 41 47](https://user-images.githubusercontent.com/80263729/168814330-47415dd3-5e78-4774-8b02-0ec888c7a536.png)|
+
 - UIImage로 변환하는 코드도 중간 레이어로 분리시킬수 있을까? 고민을 해봤지만 `UIKit을 import할 중간 레이어를 마땅히 생각하지 못헀다`.
 
 
