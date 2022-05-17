@@ -81,7 +81,9 @@ final class NetworkRepository {
 ~~~Swift
     private func getSideDishInfo() {
         Category.allCases.forEach { category in
+            // 특정 NetworkManager를 Repository에 주입함
             networkRepository = NetworkRepository(networkManager: NetworkManager(session: .shared))
+
             networkRepository?.fetchData(endpoint: EndPointCase.get(category: category).endpoint,
                                          decodeType: SideDishInfo.self,
                                          onCompleted: { fetchedData in
