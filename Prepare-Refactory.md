@@ -43,6 +43,8 @@ VC가 MVC패턴에서 비대해지는 것은 어쩔수 없다지만, 너무 많�
 `너무 많은 로직을 VC가 가지고 있지는 않는가?` 나눌 수 는 없을까?
 
 ### 해결책
+`모델을 만드는 로직을 분리해보자!`
+
 - 받아온 데이터를 모델로 바꿔주는 중간 계층을 하나더 만든다.
 
 <br>
@@ -55,10 +57,9 @@ VC가 MVC패턴에서 비대해지는 것은 어쩔수 없다지만, 너무 많�
 <br>
 
 현재, ImageNetworkManager는 `Cache처리가 추가된 NetworkManager`라고 할 수 있다.<br>
-
+따라서, Cache Value로 `UIImage`가 들어간다.
 ### 고민
 
-따라서, Cache Value로 Image가 들어간다.<br>
 - `NetworkManager가 UIKit를 Import` 하는 것이 맞을까?<br>
 
 - UIKit을 Import 한다면 `test코드 작성시에 문제가 생기지 않을까?`<br>
@@ -67,14 +68,14 @@ VC가 MVC패턴에서 비대해지는 것은 어쩔수 없다지만, 너무 많�
 
 <br>
 
-## 문제점 
-`DataSource의 역할`
-
 ### 해결책
 - UIImage 대신 좀더 `Low한 Level인 Data`타입으로 바꾼다.
 - 실제 사용하는 곳에서 `Data를 UIImage`로 바꾼다.
 
 <br>
+
+## 문제점 
+`DataSource의 역할`
 
 DataSource는 말그대로 Data의 Source가 있는 곳이고 `View에 그려질 Data를 정하는 곳`이라 생각을 한다.  
 현재 DataSource에는 `Menus라는 Dictionary`가 있고 이 값에 따라 Cell에 뭐가 그려질지 정해준다.  
