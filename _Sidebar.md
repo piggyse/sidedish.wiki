@@ -11,3 +11,4 @@
 
 ### Refactory
 - [현재 구조 문제점 파악](https://github.com/Piggy-Seob/sidedish/wiki/Prepare-Refactory)
+- [Network 로직 분리하기](https://github.com/Piggy-Seob/sidedish/wiki/Network-%EB%A1%9C%EC%A7%81-%EB%B6%84%EB%A6%AC%ED%95%98%EA%B8%B0)
