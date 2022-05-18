@@ -116,10 +116,10 @@ final class NetworkRepository {
 ![스크린샷 2022-05-17 오후 5 37 24](https://user-images.githubusercontent.com/80263729/168768239-c7c58b30-76cb-455e-bedb-9d10f8782422.png)
 
 ### 결론 및 생각
-- VC가 단순해 졌다.  
-Request를 보내고, Model을 만들고, View를 업데이트하라고 시켜야 했던 VC가 `단순히 Data를 받아서 View 업데이트만 지시`하면 된다.
+- VC 및 역할이 명확 및 간단해 졌다.  
+Request를 보내고, Model을 만들고, View를 업데이트하라고 시켜야 했던 VC가 `단순히 Data를 받아서 View 업데이트만 지시`하면 된다.  
 
-- 재사용성이 높아졌다.
+- 재사용성이 높아졌다.  
 Layer를 나누면 어쩔수 없이 코드가 많아지고 복잡해진다.  
 그래서 재사용성은 중요하다고 생각이 드는데, Repository를 `재사용 하지 못한다면 코드와 클래스가 기하급수적으로 늘 수 밖에 없다`.  
 NetworkRepository는 `어떤 타입으로 요청을 할지 모른다`.
