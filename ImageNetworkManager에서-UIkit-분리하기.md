@@ -15,11 +15,6 @@ private let cache = NSCache<NSString, NSData>()
 
 - 성공했을떄 completionhandler로 Data를 넘겨주자.(`UIImage(data:)` 이니셜라이저를 쓰기위함)  
 단, `NSDataType에서 Data Type으로 캐스팅` 시켜주어야 하기 때문에 Data(referencing:) 이니셜라이저를 써서 변환 후 넘겨준다.  
-### 기록 후 추가로 알게된 사항
-`NSData와 Data 타입은 서로 변환이 가능하다!!`    
-    
-![스크린샷 2022-05-18 오후 6 02 47](https://user-images.githubusercontent.com/80263729/169005737-88bb7123-4f49-4c9b-a154-ab2faeb0cac1.png)
-
 
 ~~~swift
 // CheckMemory
@@ -35,6 +30,11 @@ if let imageNSData = findImageInDiskCache(from: url) {
     return completion(.success(imageData as? T))
 }
 ~~~
+
+### 기록 후 추가로 알게된 사항
+`NSData와 Data 타입은 서로 변환이 가능하다!!`    
+    
+![스크린샷 2022-05-18 오후 6 02 47](https://user-images.githubusercontent.com/80263729/169005737-88bb7123-4f49-4c9b-a154-ab2faeb0cac1.png)
 
 ### 실제 구현부
 받아온 Data를 이용해서 `UIImage를 만든다`.(ViewController or DataSource)  
