@@ -43,7 +43,8 @@ Protocol에 Extension을 이용한 Default로 Request와 dataTask함수까지 �
 하지만, 전자의 경우 `Protocol에 함수 두개분의 코드를 줄일 수 있다`.  
 반대로, 후자의 경우 NetworkManger라는 클래스를 보았을 때 `구체적인 함수가 구현이 되어있으므로 다른 파일을 보지 않고도 이해가 쉽다`.  
 
-추가: Extension을 통해 기본값을 주려고 했으나, `ImageNetworkManager의 request가 아닌 Default로 선언한 request가 호출되는 것`이 확인.  
+### 기록 후 추가로 알게된 사항
+ Extension을 통해 기본값을 주려고 했으나, `ImageNetworkManager의 request가 아닌 Default로 선언한 request가 호출되는 것`이 확인.  
 
 이유: default로 선언한 경우 프로토콜을 채택한 곳에서 아무리 똑같은 이름으로 바꾸더라도 `제네릭 T가 채택하는 프로토콜이 다르면 함수를 다르게 인식`한다.  
 
