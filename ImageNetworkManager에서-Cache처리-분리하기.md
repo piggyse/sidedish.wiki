@@ -43,20 +43,17 @@ struct ImageCacheManager: CacheManagable {
 - `해결`:Repository를 생성할 때 `cacheManager를 매개변수`로 받게 추가 하고, `기본값을 nil`로 주었다.
    - CacheManager를 주입한다면 request에서 CacheManager가 일을 할 것이고 아니면 실행 되지 않을 것이다.
 ~~~swift
-struct NetworkRepository<T: CacheManagable> {
+struct NetworkRepository<C: CacheManagable> {
+    // NetworkManagable를 채택한 NetworkManager가 어떤 것일지에 따라 request가 달라짐.
     private var networkManager: NetworkManagable?
-    private var cacheManager: T?
+    private var cacheManager: C?
     
-    init(networkManager: NetworkManagable, cacheMagnager: T? = nil) {
+    init(networkManager: NetworkManagable, cacheManager: C? = nil) {
         self.networkManager = networkManager
-        self.cacheManager = cacheMagnager
+        self.cacheManager = cacheManager
     }
     func fetchData<T: Codable>(endpoint: Endpointable, decodeType: T.Type, onCompleted: @escaping(T?) -> Void) {
         guard let url = endpoint.getURL() else { return }
-        
-        if let cachedData = cacheManager?.checkCache(url: url) {
-            onCompleted(cachedData as? T)
-        }
         ...
 ~~~
 
