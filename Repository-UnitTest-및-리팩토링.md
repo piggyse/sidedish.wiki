@@ -29,8 +29,7 @@ func setMemoryCache(url: URL, data: CachedData) {
 
 ### 문제점 및 고민
 MockCacheManager를 주입하려면 `CacheManager를 추상화 해서 주입`을 해야 했다.  
-이때, CachenManager가 추상화된 프로토콜인 `CacheManagable은 associated Type`을 가지고 있기 때문에 CacheManagable을 가지고 있는 Repository에서  
-`associated Type을 구체적`으로 정해주어야했다.
+이때, CachenManager가 추상화된 프로토콜인 `CacheManagable은 associated Type`을 가지고 있기 때문에 CacheManagable을 가지고 있는 Repository에서 `associated Type을 구체적`으로 정해주어야했다.  
 그렇지 않고, `프로토콜을 타입으로 사용`하고자 한다면 다시, 밑과 같은 `에러`를 마주 할 수 있었다.
 
 ```
