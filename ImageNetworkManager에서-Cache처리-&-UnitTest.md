@@ -106,7 +106,7 @@ networkManager?.request(endpoint: endpoint, completion: { (result: Result<T?, Ne
 )
 ~~~
 
-### UnitTest중 만난 문제
+### UnitTest중 만난 문제 (Wrapper)
 
 `에러.`  
 
