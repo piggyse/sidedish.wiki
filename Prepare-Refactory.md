@@ -120,7 +120,12 @@ extension OrderingCollectionViewDataSource {
 
 1. VC 안의 NetworkManager의 로직을 분리하고, VC는 Model을 View에 넘겨주는 역할만 하도록 리팩토링 해보자.
 
-2. `MVVM 구조`로 리팩토링을 시도해본다.
+2. Test Coverage를 높여보자! `목표 50%`  
 
 3. Test코드를 작성을 시도함에 따라 `로직을 분리` 하는 것이 `왜 테스트에 도움`이 되는지 알아본다.
+
+- Test Coverage 목표 `20.05.20 성공 🙃`  
+<img width="786" alt="스크린샷 2022-05-20 오전 12 42 26" src="https://user-images.githubusercontent.com/80263729/169340209-0098a1fd-c2cf-458c-8b1f-194688bff824.png">
+
+
 
