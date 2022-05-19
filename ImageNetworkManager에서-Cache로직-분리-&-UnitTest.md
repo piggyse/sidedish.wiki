@@ -106,13 +106,49 @@ networkManager?.request(endpoint: endpoint, completion: { (result: Result<T?, Ne
 )
 ~~~
 
+### UnitTest중 생긴 문제  
+
+`에러`  
+
+`프로토콜을 이용해서 UnitTest`를 진행하려고 했으나 밑과 같은 에러 발생.
+<img width="789" alt="스크린샷 2022-05-19 오후 2 45 46" src="https://user-images.githubusercontent.com/80263729/169253884-f16e25c1-cfba-4a39-8c0c-aa0be123b71a.png">
+
+`원인`  
+
+`associated 타입`은 일반 generic타입과 다르게 구현 타입이 `프로토콜을 채택한 시점`에서 구현타입이 정해진다.  
+프로토콜을 채택해야 associated타입을 제공하는데, 만약 프로토콜이 함수의 인자, 변수의 타입, 콜렉션의 타입으로 사용되면
+`컴파일러는 associated 타입을 알 수 없다`.[참고](https://sanichdaniel.tistory.com/16)  
+
+`해결`
+
+Wrapper를 만들어서 해결.  
+지금 Wrapper클래스의 역할을 하는 것은 repository이다.  
+하지만, respository로 test를 Cache만 따로 test하는 의미가 희석이 될 수 있기 때문에 MockWrapper를 만들어서 해결을 시도했다.  
+
+~~~swift
+struct MockCacheManagerWrapper<C: CacheManagable> {
+    
+    let cacheManager: C?
+    
+    init(cacheManger:C) {
+        self.cacheManager = cacheManger
+    }
+    
+    func checkCache(url:URL) -> C.CachedData? {
+        cacheManager?.checkCache(url: url)
+    }
+    
+    func setMemoryCache(url: URL, data: C.CachedData) {
+        cacheManager?.setMemoryCache(url: url, data: data)
+    }
+}
+~~~
+
+
 ### 결론 및 생각
 - 다양한 Case를 위해서 Protocol과 Generic을 사용했으나 가독성은 매우 떨어진 듯 하다.
 
 - Cache처리를 Test하기 위해서 나눈 것인데, 막상 Test하려하니 `cache가 private로 선언이 되어있어서 Test`가 힘듬.  
-따라서, Mock객체를 이용해서 Test하거나 이 Cache를 사용하는 곳인, Repository의 fetchData함수를 Test해서 Cache가 잘 되어있는지 아닌지 확인해야 할 것 같다.  
-`로직을 분리 하는 것`과 `Test하기 좋은 코드`를 짜는 것은 `다른 영역`인 것 같다는 생각이 들었다.
-
-
-
+따라서, Mock객체를 이용해서 Test하거나 이 Cache를 사용하는 곳인, Repository의 fetchData함수를 Test해서 Cache가 잘 되어있는지 아닌지 확인해야 했다.  
+`로직을 분리 하는 것`과 `Test하기 좋은 코드`를 짜는 것은 비슷하지만 `다른 영역`인 것 같다는 생각이 들었다.
 
