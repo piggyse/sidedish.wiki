@@ -82,8 +82,8 @@ ImageCacheManager에 MemoryCache를 추가하는 함수를 하나 더 선언한�
 
 ~~~swift
 func setMemoryCache(url: URL, data: CachedData) {
-    let imageName = url.lastPathComponent  // key
-    self.cache.setObject(data, forKey: imageName as NSString)
+    let cacheKey = url.lastPathComponent  // key
+    self.cache.setObject(data, forKey: cacheKey as NSString)
 }
 ~~~
 
