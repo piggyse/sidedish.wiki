@@ -33,13 +33,16 @@ let bundle = Bundle(for: Self.self)  // 현재 번들
 let url = bundle.url(forResource: name, withExtension: "json") // 현재 번들에서 파일을 찾는다.
 ~~~
 
+
 ### 결론 및 배운점
 - 현재 앱은 작은편이지만 규모가 큰 앱일 수록 필요한 Code만 Test하는 것은 중요하다고 생각하기에, Target설정과 bundle의 개념은 중요하다.
+
+- Main bundle이 모든 값을 가지고 있다고 생각하지 말자.
+
+- local 리소스를 가지고 올때에는 Bundle을 주입받도록 해서 이런 에러를 미연에 예방할 수 있게 하자.
 
 - 여러개의 Bundle과 Target을 다뤄볼 기회가 없었는데 Test Code를 짜면서 이러한 경험도 하게 된것 같다.
 
 - Bundle과 Target개념을 잘 숙지한다면, Test뿐만아니라 각종 버전 관리도 가능할 것이라 생각이 든다.
 
-
-
-
+[참고](https://www.swiftbysundell.com/articles/working-with-files-and-folders-in-swift/)
