@@ -48,26 +48,14 @@ var networkManger: NetworkManger = NetworkManger(.shared) -> var networkManager:
 
 실험 예시.
 - 제네릭 타입도 없고, 프로토콜만 채택한 경우  
-
-<br>
-
   <img src="https://user-images.githubusercontent.com/80263729/168810125-669020cb-fd2c-4c93-9f80-0c1277382af0.png" width="50%" height="400"/>
 
-- 프로토콜을 따르는 제네릭이 있을 때
-함수가 두개(extension으로 구현, 구체타입에서 구현)가 보이는 것을 확인 할 수 있다.
-
-<br>
-
-
-  <img src="https://user-images.githubusercontent.com/80263729/168810142-61d8563f-91e1-4005-a717-e6f939a60f03.png" width="50%" height="400"/> 
-
-- extension을 사용안한 제네릭
-
-<br>
-
-
+- 프로토콜을 따르는 제네릭이 있는 경우  
   <img src="https://user-images.githubusercontent.com/80263729/168810144-fb0229b3-87c5-4a1b-aaa4-0a67fd85dd26.png" width="50%" height="400"/>
 
+- 프로토콜을 따르는 제네릭이 있고 Extension으로 구현했을 경우  
+함수가 두개(extension으로 구현, 구체타입에서 구현)가 보이는 것을 확인 할 수 있다.   
+  <img src="https://user-images.githubusercontent.com/80263729/168810142-61d8563f-91e1-4005-a717-e6f939a60f03.png" width="50%" height="400"/> 
 
 
 ### 배운점 및 느낀점
