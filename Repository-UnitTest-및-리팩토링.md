@@ -7,7 +7,7 @@ Unit test를 하기 전에 `Repository가 현재 하고 있는 일`이 무엇인
 NetworkManager를 Test하는 로직은 이미 Unit Test를 한번 해보았기 때문에 수월하게 작성할 수 있었다. 
 그런데...Repository가 `Cache 처리를 했는지 안했는지 어떻게 알 수 있을까?`
 
-### 해결책
+### 시도
 MockCachemanager를 만든다음  실행이 되면 Bool값이 바뀌도록 설정을 했다.
 만약, Cache처리를 `시도했다면 이 값들은 True`로 바뀔 것이다.
 
@@ -36,7 +36,7 @@ MockCacheManager를 주입하려면 `CacheManager를 추상화 해서 주입`을
 Protocol 'CacheManagable' can only be used as a generic constraint because it has Self or associated type requirements
 ```
 
-### 해결책
+### 시도
 CacheManager때와 마찬가지로 Repository를 한번 더 감쌀 수 있는 Wrapper를 선언해서 감싸주었다.
 이제, `Case별로 Repository를 만들어서 Wrapper로` 감싸주면 될 것이다.
 ~~~swift
@@ -61,7 +61,7 @@ struct RepositoryWrapper<T: Repositoriable> {
     var sut2: RepositoryWrapper<MockCacheRepository>!
 ~~~
 
-### 결론 및 생각
+### 느낀점 및 배운점
 - 위처럼 만들고 나니 `지나치게 추상화`를 시키는 것은 아닌가? associatedType을 만날때 마다 이렇게 할것인가? 에 대한 고민이  있었다.  
 솔직히 말하면 이번 케이스에서는 필요가 없다.  
 이렇게 복잡하고 읽기 어려워 질빠에는 Wrapper를 만들지말고 `두개의 Repository를 각각 만드는 것`이 더 편해 보인다.  
