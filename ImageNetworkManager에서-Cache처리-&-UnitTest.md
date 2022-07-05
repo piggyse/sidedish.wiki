@@ -24,7 +24,7 @@ Repository에서 Cache처리가 가능한지 확인을 하고 Cache가 가능하
 
 ### Protocol & Associatedtype
 - `고민`: Cache를 하는 경우는 Image뿐만아니라 다른 값도 들어올 수 있는데 어떻게 하면 추상화 시킬 수 있을까?
-- `해결`: 현재 상황에서는 Image밖에 Cache를 하지 않지만 `후에 어떤 값을 Cache할지 모르기 때문에 Protocol과 associatedtype을 이용`해 Cache Dictionary에 Value로 들어오게 했다.
+- `시도`: 현재 상황에서는 Image밖에 Cache를 하지 않지만 `후에 어떤 값을 Cache할지 모르기 때문에 Protocol과 associatedtype을 이용`해 Cache Dictionary에 Value로 들어오게 했다.
 ~~~swift
 protocol CacheManagable {
     associatedtype CachedData
@@ -40,7 +40,7 @@ struct ImageCacheManager: CacheManagable {
 
 ### Refactory Repository
 - `고민`: Cache처리를 하지 않는 request마저 Cache처리 로직을 넣는다면 `비효율적`인게 아닌가.?
-- `해결`:Repository를 생성할 때 `cacheManager를 매개변수`로 받게 추가 하고, `기본값을 nil`로 주었다.
+- `시도`:Repository를 생성할 때 `cacheManager를 매개변수`로 받게 추가 하고, `기본값을 nil`로 주었다.
    - CacheManager를 주입한다면 request에서 CacheManager가 일을 할 것이고 아니면 실행 되지 않을 것이다.
 ~~~swift
 struct NetworkRepository<C: CacheManagable> {
@@ -77,7 +77,7 @@ networkRepository = NetworkRepository(
 하지만, 이렇게 하기 위해서는 `ImageNetworkManager가 Cache에 접근`을 할 수 있어야했다.  
 ImageNetwork와 Cache처리를 분리 해놓았기 때문에 서로를 모르는것이 맞다고 생각이 되는데.. `어떻게 하면 Cache처리를 넘길 수 있을까?`
 
-`해결`  
+`시도`  
 ImageCacheManager에 MemoryCache를 추가하는 함수를 하나 더 선언한다.
 
 ~~~swift
@@ -122,9 +122,9 @@ Protocol 'CacheManagable' can only be used as a generic constraint because it ha
 프로토콜을 채택해야 associated타입을 제공하는데, 만약 프로토콜이 함수의 인자, 변수의 타입, 콜렉션의 타입으로 사용되면
 `컴파일러는 associated 타입을 알 수 없다`.[참고](https://sanichdaniel.tistory.com/16)
 
-`해결.`  
+`시도.`  
 
-associated타입을 특정하기 위해서 Wrapper클래스를 만들어서 해결. 
+associated타입을 특정하기 위해서 Wrapper클래스를 만들어 본다.. 
 지금 Wrapper클래스의 역할을 하는 것은 repository이다.  
 하지만, respository로 test를 Cache만 따로 test하는 의미가 희석이 될 수 있기 때문에 `MockWrapper를 만들어서 해결`을 시도.  
 
@@ -150,7 +150,7 @@ struct MockCacheManagerWrapper<C: CacheManagable> {
 
 
 
-### 결론 및 생각
+### 배운점 및 느낀점
 - 다양한 Case를 위해서 Protocol과 Generic을 사용했으나 가독성은 매우 떨어진 듯 하다.
 
 - FileManager와 Protocol의 associated 타입에 대해 조금더 이해를 하게 되었다.
