@@ -9,7 +9,7 @@ URLSession을 이용해서 서버와 통신을 할때 자주 `JSON등의 형식�
 - 서버에서 오는 데이터를 Decode해야하기때문에 Type에 `Decodable`이 포함되어야함.
 - Swift에서 제공해주는 `Result`와 함께 사용한다면 더 가독성있는 에러처리 가능.
 
-### 해결
+### 시도
 
 ```Swift
     func dataTask<T: Decodable>(urlRequest: URLRequest, completion: @escaping((Result<T?, NetworkError>) -> Void)) {
@@ -49,7 +49,7 @@ URLSession을 이용해서 서버와 통신을 할때 자주 `JSON등의 형식�
 
 ```
 
-### 결론
+### 느낀점 및 배운점
 서버에서 오는 `데이터는 항상 바뀔 수 있고`, 서버에서 오는 데이터가 항상 동일하더라도 막상 `클라이언트들이 필요한 데이터는 달라질 수 있다`.  
 이 두가지 상황에 유연하게 대처할 수 있는 방법 중 하나가 될 수 있다고 생각한다.  
 단, 네트워크 작업중 발생하는 에러 및 돌발상황은 무수히 많기 떄문에 항상 주의해야한다!
