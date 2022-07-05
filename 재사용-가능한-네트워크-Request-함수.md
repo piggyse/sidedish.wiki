@@ -4,12 +4,15 @@ URLSession을 이용해서 서버와 통신을 할때 자주 `JSON등의 형식�
 우리가 원하는 정보만을 가지고 오기 위해서 Codable을 채택한 Custom Type들로 Decoding을 하는데 `매번 새로운 타입에 따라 함수를 수정하지 않고 조금 더 재사용 가능하게` 만들 수 없을까?  
 그렇게 된다면, 매번 새로운 프로젝트에 새로운 타입으로 Decoding하는 함수를 만들 수고를 덜 수 있지 않을까? 🤔
 
-### Key
+### Key point
+- Generic Type 
+- Result Type
+- Decodable
+
+### 시도
 - 어떤 Type이 들어오든지 그 타입을 Decode해야하기 때문에 `GenericType`을 활용.
 - 서버에서 오는 데이터를 Decode해야하기때문에 Type에 `Decodable`이 포함되어야함.
 - Swift에서 제공해주는 `Result`와 함께 사용한다면 더 가독성있는 에러처리 가능.
-
-### 시도
 
 ```Swift
     func dataTask<T: Decodable>(urlRequest: URLRequest, completion: @escaping((Result<T?, NetworkError>) -> Void)) {
