@@ -22,7 +22,7 @@ Bundle.main.url(forResource: name, withExtension: "json")
 Apple의 플랫폼에서 앱들은 `번들단위로 배포`가 되기 때문에 내부 파일에 엑세스 하려면, 먼저 설정된 기본 `번들 내에서 검색`을 해야하는 것이다.   
 하지만 위의 코드에서 `bundle.main`은 TestBundle에 액세스 하는 것이 아니라 main app target에 접근하는 것이기 때문에 찾지 못한다.
 
-### 해결
+### 시도
 기본 Bundle을 main이 아닌 Test로 바꿔주자.  
 
 ~~~swift
@@ -34,7 +34,7 @@ let url = bundle.url(forResource: name, withExtension: "json") // 현재 번들�
 ~~~
 
 
-### 결론 및 배운점
+### 느낀점 및 배운점
 - 현재 앱은 작은편이지만 규모가 큰 앱일 수록 필요한 Code만 Test하는 것은 중요하다고 생각하기에, Target설정과 bundle의 개념은 중요하다.
 
 - Main bundle이 모든 값을 가지고 있다고 생각하지 말자.
