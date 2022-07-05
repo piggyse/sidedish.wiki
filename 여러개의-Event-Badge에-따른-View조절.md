@@ -10,7 +10,7 @@
 ### Key Point
 - StackView
 - SubClassing UILabel 
-### 해결
+### 시도
 **UILabel을 Subclassing하여 새로운 Label Class를 만들어 보자**  
 새로운 Label Class를 선언후 `intrinsicContentSize`에서 우리가 설정한 padding만큼 Text에 Padding을 넣을 수 있게 해보았다.
 
